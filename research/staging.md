@@ -89,3 +89,25 @@ candidates here (full records); the weekly review evaluates them, archives this 
 - **Potential course lesson:** If the weekly review agrees: one evidence-table row and reference in 13.2, labelled observational with self-selection and no quality outcome, and a softened line 190 ("one large observational study at Microsoft…"). It could also serve as an optional 13.4 critique exercise. Keep paths, ids and quiz ids unchanged.
 - **Confidence:** medium (that the paper says this); low–medium (on causal size: observational, self-selected, vendor-affiliated, unreviewed)
 - **Recommendation:** monitor; consider a labelled row in 13.2 at the next module-13 touch, ideally after peer review or a quality-outcome follow-up.
+
+### C-20261129-01 · AutoRefine: calibrating a code-diff LLM judge from free workflow outcomes (merge/abandon, tests); recalibrated judge beats the old one only on the current agent's diffs
+
+- **Class:** B
+- **Kind:** new-topic
+- **Date discovered:** 2026-11-29
+- **Date published:** 2026-11-06
+- **Source:** https://arxiv.org/abs/2611.09291 (primary, abstract page fetched this session)
+- **Organization/researchers:** Shervin Shahidi, James Poon, Hang Xie, Kenneth O. Xu, Robin Håkanson, Vikram Nair, Jens Pillgram-Larsen, Nachiappan Nagappan (affiliations not shown on the abstract page)
+- **Category:** evaluation
+- **What changed:** Preprint "AutoRefine: Auto-Calibrating Code Judges from Workflow Outcomes" (v1 6 Nov 2026, only version; 5 pages; prepared for the CAIN 2027 industrial track, not yet reviewed). Outside the 48 h window; found today by search. Not in the registry or course (`lookup "2611.09291"`, `lookup "AutoRefine"`: no matches).
+- **Technical summary:** Per the abstract, a loop rewrites a deployable judge's prompt so its verdicts match noisy outcome labels that development workflows produce for free (tests pass/fail, diffs merged/abandoned). A "teacher" model sees the judge's input and the outcome, explains each label it keeps, and abstains when the outcome cannot be explained from what the judge sees. Reported results: Scott's π against an execution oracle rose from 0.36 to 0.60 on a held-out set. With 25% of a deployed agent's labels flipped on purpose, the teacher dropped flipped "fail" labels at more than twice the rate of genuine ones (noise 25% to 20%). Recalibrating that agent's judge raised π against merge/abandon outcomes from 0.16 to 0.51 on 17 held-out diffs from the current workflow. On 16 diffs from older workflows the previous judge still did better, which the authors read as evidence that a judge must be recalibrated as the agent evolves. The held-out sets are very small.
+- **Why it might matter:** Lesson 07.3 calibrates a judge on 20–50 human labels and says to "recalibrate when the judge model, prompt or task changes" (line 111; also line 102). This paper adds two things: (1) workflow outcomes as a cheap, noisy alternative or supplement to human calibration labels, and (2) a second, independent signal (different authors, deployed setting) that judge calibration goes stale when the agent under evaluation changes. That second point is what the deferred topic `llm-judge-error-shifts-with-agent-version` named as the evidence that would change its WAIT decision ("an independent replication (another group, other judges or tasks)"). This is supporting evidence, not a replication: 17 vs 16 diffs, unreviewed.
+- **Evidence of adoption:** the authors report running it on a deployed agent's workflow (paper's own claim; organization not named on the abstract page)
+- **Major organizations using it:** not stated on the abstract page
+- **Open-source implementation:** none
+- **Paper:** https://arxiv.org/abs/2611.09291
+- **Code:** none
+- **Relationship to existing course material:** lesson 07.3 (`lessons/module-07/lesson-03.md` lines 102 and 111, calibration and recalibration rule); `research/deferred/llm-judge-error-shifts-with-agent-version.md` (Li 2609.34198, next review 2027-01-17); staged `C-20261123-01` (judge context bias) is a separate judge-robustness topic.
+- **Potential course lesson:** If the weekly review agrees: no new lesson. Add this as evidence to the deferred topic file. If that topic is later accepted, the one sentence in 07.3 could read "recalibrate when the judge model, prompt, task or the agent version you grade changes", with an optional note that merge/abandon and test outcomes can serve as cheap, noisy extra labels. Keep paths, ids and quiz ids unchanged.
+- **Confidence:** medium (that the paper reports this); low (on generality: tiny held-out sets, single setting, unreviewed)
+- **Recommendation:** monitor; attach to `deferred/llm-judge-error-shifts-with-agent-version.md` as new supporting evidence at the next weekly review; do not change 07.3 yet.
