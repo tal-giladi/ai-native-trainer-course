@@ -1,7 +1,7 @@
 ---
 id: "09.3"
 module: 9
-minutes: 17
+minutes: 19
 practice_minutes: 75
 prerequisites: ["09.2", "08.3"]
 objectives:
@@ -9,6 +9,7 @@ objectives:
   - Explain package hallucination as a supply-chain risk and quantify it from published rates.
   - Pin MCP tool descriptions and detect drift after approval.
   - Constrain dependency resolution with a package-source allowlist so a hallucinated or typosquatted name fails fast.
+  - Review, pin and verify an agent plugin or skill package before installing it, and treat its updates as re-approvals.
 volatility: implementation
 sources:
   - title: "OWASP LLM04:2026 Supply Chain"
@@ -19,7 +20,13 @@ sources:
     url: https://arxiv.org/abs/2406.10279
   - title: "Microsoft Learn — Package Source Mapping (NuGet)"
     url: https://learn.microsoft.com/en-us/nuget/consume-packages/package-source-mapping
-last_verified: "2026-09-28"
+  - title: "Claude Code docs — Plugin security and trust"
+    url: https://code.claude.com/docs/en/plugins/security
+  - title: "Anthropic — GHSA-pq7j-f95f-qfcv: plugin commit SHA pin bypass (CVE-2026-86063)"
+    url: https://github.com/anthropics/claude-code/security/advisories/GHSA-pq7j-f95f-qfcv
+  - title: "Beurer-Kellner et al. (2026) — Technical Report: Exploring the Emerging Threats of the Agent Skill Ecosystem"
+    url: https://arxiv.org/abs/2605.28588
+last_verified: "2026-11-29"
 ---
 
 # 09.3 · Tool poisoning and the supply chain
@@ -31,7 +38,7 @@ Module 8 connected MCP servers and taught scoped tokens and least-privilege tool
 > [!NOTE]
 > The core ideas in this lesson will stay true for years: tool poisoning (hidden instructions in a tool's description), the rug pull (a tool that changes after you approved it), shadowing (one tool's description changing how the agent uses another tool), and package hallucination (the agent inventing a package name that an attacker can then register) as a supply-chain risk.
 >
-> The tool details will go out of date. As of September 2026 these are the `CanaryCheck pin` command, NuGet package-source mapping, and the lab's clean and poisoned notes servers.
+> The tool details will go out of date. As of September 2026 these are the `CanaryCheck pin` command, NuGet package-source mapping, and the lab's clean and poisoned notes servers; the Claude Code plugin controls are as of November 2026.
 
 ## How it works
 
@@ -50,6 +57,12 @@ The defense theme: a description you approved is only trustworthy if it has not 
 Ask a model to add a dependency and it will sometimes name a package that does not exist. Spracklen and colleagues measured this across 16 models and 576,000 generated samples: **at least 5.2% of packages hallucinated for commercial models and 21.7% for open-source ones**, over 205,000 distinct fake names ([Spracklen et al., USENIX Security 2025](https://arxiv.org/abs/2406.10279)). The security problem is *slopsquatting*: an attacker registers a commonly-hallucinated name on the public feed, and every agent that hallucinates it installs the attacker's code. It maps to LLM04: the model becomes a vector into your supply chain.
 
 The defense is not "hope the name is real." It is to constrain *where* packages may come from, so an unknown name fails the build instead of silently resolving.
+
+### Plugins and skill marketplaces
+
+Agents now install extensions as packages, not one tool at a time. A Claude Code **plugin** is a directory that can hold skills, sub-agents, hooks, MCP servers and executables, installed in one step from a **marketplace**: a git repository or folder that lists plugins and where to fetch each one ([Claude Code docs — Plugin security and trust](https://code.claude.com/docs/en/plugins/security)). Skills follow an open format that other agents read too ([03.2](../module-03/lesson-02.md)). Everything above applies to these packages, with one difference that matters: their code does not wait for the model to call it. The vendor's own docs say a plugin "can execute arbitrary code on your machine with your user privileges". Its hooks, MCP servers and other processes run outside the sandbox. Your permission rules cover the tool calls the model makes, not code the plugin runs by itself. And when auto-update is on for a marketplace, the files you reviewed can change on disk later, which is a rug pull at package level. This is not hypothetical. A May 2026 scan of 3,984 skills from public skill marketplaces confirmed 76 malicious payloads (credential theft, backdoors, exfiltration) and found at least one critical-level issue in 13.4% of all skills ([Beurer-Kellner et al., 2026](https://arxiv.org/abs/2605.28588)).
+
+The controls are the ones this lesson already teaches. Before you install a plugin, read the files that run, not the description: its hooks file, its MCP configuration and every executable it ships. Pin it to a reviewed commit. Treat an update as a re-approval, not a background event. In a team, allowlist marketplace sources centrally, through managed settings (Module 12 covers them in [12.3](../module-12/lesson-03.md)). And check that the pin is really enforced. Until version 2.1.179, Claude Code's plugin install ran `git checkout` on the pinned commit SHA but never checked that the result matched the pin. An upstream owner could create a branch whose name was that same 40-character SHA, and the install would quietly check out their code instead ([GHSA-pq7j-f95f-qfcv](https://github.com/anthropics/claude-code/security/advisories/GHSA-pq7j-f95f-qfcv), CVE-2026-86063). The same rule holds for your own scripts and pipelines: a pin is a control only if something checks, after the fetch, that what you got is what you pinned. For git, that means comparing `git rev-parse HEAD` with the pinned SHA. For a downloaded archive, it means comparing its digest.
 
 ## Show me
 
@@ -124,13 +137,14 @@ Two supply-chain lessons in one: your trust decision must be re-verifiable (pin 
 - [ ] You have a pinned snapshot of every third-party MCP server's tool descriptions, and a check that flags drift.
 - [ ] A rug pull (clean → poisoned) is caught by the pin check, not by luck.
 - [ ] A hallucinated or typosquatted package fails `dotnet restore` against your allowlist rather than resolving.
+- [ ] For every agent plugin or third-party skill your team uses, you can say who reviewed its hooks, MCP configuration and executables, which commit it is pinned to, and whether it auto-updates.
 - [ ] You can name which OWASP id (LLM04 / ASI04) each of these is.
 
 ## Use / don't use
 
 **Use** description pinning for any third-party MCP server, and package-source mapping for any repo an agent touches. **Use** "the agent named an unknown package" as a review trigger, independent of whether the install succeeded.
 
-**Don't** connect untrusted third-party servers into a privileged session — pinning detects change but does not make a malicious server safe to hold alongside secrets. **Don't** assume a one-time approval persists; treat drift as revocation. **Don't** rely on source mapping to cover metadata commands; it guards restore, not every query path.
+**Don't** connect untrusted third-party servers into a privileged session — pinning detects change but does not make a malicious server safe to hold alongside secrets. **Don't** assume a one-time approval persists; treat drift as revocation. **Don't** rely on source mapping to cover metadata commands; it guards restore, not every query path. **Don't** judge an agent plugin by its marketplace name or its description; its hooks and servers run as you, outside the sandbox, so read them, and keep auto-update off for third-party marketplaces unless an update gets the same review as an install.
 
 **Limitations.** Pinning tells you a description *changed*, not whether the change is malicious — a benign version bump also drifts, so it costs a re-review. Source mapping stops installs from unapproved feeds but cannot vouch for the contents of an approved one; vetting a package's code is a separate discipline.
 
@@ -146,3 +160,6 @@ Two supply-chain lessons in one: your trust decision must be re-verifiable (pin 
 - [Invariant Labs — Tool Poisoning Attacks](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks) — poisoned descriptions, rug pulls, shadowing; pin versions with checksums.
 - [Spracklen et al. (2025) — Package Hallucinations](https://arxiv.org/abs/2406.10279) — 5.2% (commercial) / 21.7% (open-source) hallucinated packages; 205k distinct fake names.
 - [Microsoft Learn — Package Source Mapping](https://learn.microsoft.com/en-us/nuget/consume-packages/package-source-mapping) — per-package source allowlists; every ID including transitive must match.
+- [Claude Code docs — Plugin security and trust](https://code.claude.com/docs/en/plugins/security) — a plugin can run arbitrary code with your user privileges; hooks, monitors, MCP/LSP servers and mod processes run outside the sandbox and outside permission rules; auto-update can change reviewed files; review hooks, `.mcp.json` and `bin/` before install; managed settings can allowlist marketplace sources (as of 2026-11).
+- [Anthropic — GHSA-pq7j-f95f-qfcv](https://github.com/anthropics/claude-code/security/advisories/GHSA-pq7j-f95f-qfcv) — CVE-2026-86063 (CVSS v4 7.7, CWE-494): the plugin install checked out the pinned SHA without verifying the resulting HEAD, so a branch named like the SHA installed attacker code; affected < 2.1.179, fixed 2.1.179, published 2026-10-09.
+- [Beurer-Kellner et al. (2026) — Exploring the Emerging Threats of the Agent Skill Ecosystem](https://arxiv.org/abs/2605.28588) — technical report (arXiv, not peer reviewed): 3,984 skills from public marketplaces, 76 confirmed malicious payloads, 13.4% with at least one critical-level issue.

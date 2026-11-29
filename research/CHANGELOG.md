@@ -4,6 +4,17 @@ How the course evolves. Changes happen at most once a week, only when a developm
 in [the weekly review protocol](PROTOCOL-weekly.md), or when a fact in an existing lesson went stale.
 Paths and quiz ids never change. "No curriculum changes this week" is a normal entry.
 
+## 2026-W48 (2026-11-29)
+
+- **Added** to [09.3](../lessons/module-09/lesson-03.md) — "Plugins and skill marketplaces": an agent plugin's hooks
+  and servers run as you, outside the agent's permission prompts, and auto-update can change what you reviewed;
+  review what runs, pin, treat updates as re-approval, allowlist marketplaces; and verify a pin after fetching
+  (Claude Code's plugin SHA-pin bypass, CVE-2026-86063).
+- **Fixed** [07.2](../lessons/module-07/lesson-02.md) — SWE-bench Verified is no longer the end of the story: OpenAI
+  stopped reporting it in February 2026 after finding flawed tests and contamination.
+- **Fixed** [11.1](../lessons/module-11/lesson-01.md) — claude-code-action v1.0.288 skips fork PRs unless
+  `allow_fork_prs: "true"`; skipped runs set no outputs; comment triggers need `pull-requests: read`.
+
 ## 2026-W47 (2026-11-22)
 
 - **Fixed** [11.1](../lessons/module-11/lesson-01.md) — on a pull-request run, load the agent's `AGENTS.md`,

@@ -19,7 +19,9 @@ sources:
     url: https://openai.com/index/introducing-swe-bench-verified/
   - title: "Liang, Garg and Zilouchian Moghaddam (2025) — The SWE-Bench Illusion: When State-of-the-Art LLMs Remember Instead of Reason"
     url: https://arxiv.org/abs/2506.12286
-last_verified: "2026-09-28"
+  - title: "OpenAI (2026) — Why SWE-bench Verified no longer measures frontier coding capabilities"
+    url: https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/
+last_verified: "2026-11-29"
 ---
 
 # 07.2 · Task datasets
@@ -28,7 +30,7 @@ last_verified: "2026-09-28"
 
 Every number the harness prints is an average over tasks. If the tasks are ambiguous, unrepresentative, mis-graded or already answered in the rules file, the number is precise and wrong.
 
-This is not a hypothetical failure of amateurs. When OpenAI had 93 professional developers review samples of SWE-bench — the best-known coding-agent benchmark — they flagged 38.3% for underspecified problem statements and 61.1% for unit tests that could reject valid solutions; after review, 68.3% of the samples were filtered out, and the 500-task "Verified" subset was born. Separately, Liang et al. showed models could name the buggy file from the issue text alone up to 76% of the time on SWE-bench Verified, versus at most 53% on repositories outside the benchmark: a sign that some of the "skill" was memory.
+This is not a hypothetical failure of amateurs. When OpenAI had 93 professional developers review samples of SWE-bench — the best-known coding-agent benchmark — they flagged 38.3% for underspecified problem statements and 61.1% for unit tests that could reject valid solutions; after review, 68.3% of the samples were filtered out, and the 500-task "Verified" subset was born. Separately, Liang et al. showed models could name the buggy file from the issue text alone up to 76% of the time on SWE-bench Verified, versus at most 53% on repositories outside the benchmark: a sign that some of the "skill" was memory. Even the cleaned-up subset did not stay trustworthy: in February 2026 OpenAI stopped reporting SWE-bench Verified scores. Its audit of 138 problems that its models often failed found material test or description problems in 59.4% of them, including tests that rejected correct solutions, and every frontier model it tested could reproduce gold patches or exact problem details for some tasks. A public benchmark wears out; your own private, validated tasks do not.
 
 Your task set has the same two enemies at a smaller scale: bad tasks, and tasks whose answers the system under test has already seen. Module 4's `tasks-v0` had no written reference answers and one grader that rejected a correct answer. This lesson turns it into `tasks-v1`, a dataset you can defend.
 
@@ -229,3 +231,4 @@ The leak check only sees copied text. A teammate who *paraphrases* the answer ke
 - [Jimenez et al. (2024) — SWE-bench](https://arxiv.org/abs/2310.06770) — real GitHub issues graded by tests that fail before and pass after the reference patch.
 - [OpenAI — Introducing SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/) — human review flagged 38.3% of samples as underspecified and 61.1% for unit tests that may reject valid solutions; 500 verified samples remained.
 - [Liang et al. (2025) — The SWE-Bench Illusion](https://arxiv.org/abs/2506.12286) — file-path identification from issue text alone up to 76% on SWE-bench Verified vs up to 53% on other repositories, pointing to memorization or contamination.
+- [OpenAI (2026) — Why SWE-bench Verified no longer measures frontier coding capabilities](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/) — 23 Feb 2026: OpenAI stopped reporting Verified; in 138 audited problems (27.6% of the set) its models often failed, 59.4% had material test or description issues (35.5% narrow tests rejecting valid solutions, 18.8% tests of unspecified behaviour); all frontier models tested could reproduce gold patches or verbatim problem details for some tasks; recommends SWE-bench Pro and privately authored evals.

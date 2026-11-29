@@ -318,6 +318,7 @@
 - **persuasion vs enforcement** — Instructions change the probability of an action; hooks, permissions and CI gates change whether it is possible ([lesson 2.3](lessons/module-02/lesson-03.md))
 - **Placebo test** — Applying the same analysis to units that were not treated, to see how extreme the real result is compared with ordinary variation ([lesson 13.4](lessons/module-13/lesson-04.md))
 - **Plan boundaries** — The Touch and Do not touch lists in an implementation plan that make the resulting diff predictable and checkable by a scope gate ([lesson 5.2](lessons/module-05/lesson-02.md))
+- **Plugin (agent)** — A package of skills, sub-agents, hooks, MCP servers and executables installed in one step from a marketplace; its hooks and servers run with the user's privileges, outside the model's permission prompts ([lesson 9.3](lessons/module-09/lesson-03.md))
 - **Portability matrix** — A table showing where each AI-layer rule or component lives in each agent tool and how drift between copies is prevented ([lesson 3.2](lessons/module-03/lesson-02.md))
 - **Positioning** — One sentence naming one audience, one problem in the buyer's words, the alternative they use today, what you do and how they will know it worked ([lesson 20.1](lessons/module-20/lesson-01.md))
 - **Post-treatment variable** — A variable measured after the treatment could affect it (for example lines changed); never block, stratify or adjust on it ([lesson 13.3](lessons/module-13/lesson-03.md))
