@@ -69,6 +69,8 @@ and classify** developments, not to teach. You never edit the course.
 - **.NET specifics:** Microsoft.Extensions.AI, Semantic Kernel, Microsoft.ML.Tokenizers and other
   packages the labs pin.
 
+**Where to check versions (the session's GitHub access only covers the course repos, so `gh api` and GitHub pages of other projects return 403):** do not use the GitHub API for outside projects. Use the public sites instead: github.blog/changelog for GitHub/Copilot changes, NuGet (`www.nuget.org/packages/<id>` or `api.nuget.org`) for .NET package versions such as Microsoft Agent Framework and Microsoft.Extensions.AI, npm/PyPI for CLI versions, and the vendor's docs changelog for agents. If a source is unreachable, say so in one line in the day's file rather than guessing.
+
 ## Classification
 
 | Class | Meaning | Where it goes |
