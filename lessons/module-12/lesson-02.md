@@ -21,6 +21,8 @@ sources:
     url: https://docs.litellm.ai/docs/proxy/users
   - title: "Microsoft Learn — AI gateway capabilities in Azure API Management"
     url: https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities
+  - title: "The Pragmatic Engineer — Inside Ramp's AI transformation (Orosz, Salmon, Klaric, 2026-12-01)"
+    url: https://newsletter.pragmaticengineer.com/p/inside-ramps-ai-transformation
 last_verified: "2026-09-28"
 ---
 
@@ -103,6 +105,9 @@ Finance wants cost per team. The gateway meters tokens per key; cost per team is
 $$\text{coverage} = \frac{\text{spend on keys owned by a team}}{\text{total spend}}$$
 
 A shared CI key, a hackathon key nobody revoked, or a personal key used by a scheduled job all reduce coverage. Below about 95%, the monthly report stops being a management tool: nobody can be asked to explain the gap, and nobody's budget stops it.
+
+> [!NOTE]
+> **Case: Ramp (2023–2026).** Ramp, a fintech with about 300 engineers, built its gateway in 2023 for one reason: providers kept failing, so it wanted a waterfall fallback to another provider. Because its coding agent sends every call through it, the gateway then became the place where spend is visible per model, provider, team and project, and later where routing picks the cheapest model that still meets the request's deadline, from each route's recent failure rate and latency. Ramp reports this cut its own AI bill by 30% ([The Pragmatic Engineer, Dec 2026](https://newsletter.pragmaticengineer.com/p/inside-ramps-ai-transformation)). The order is the lesson: fallback first, attribution as a side effect of putting everything on one path, cost routing last, once the data existed.
 
 ## Show me
 
@@ -202,3 +207,4 @@ Open [`break/gateway.json`](../../labs/module-12/break/gateway.json). It is how 
 - [Claude Code docs — Manage costs effectively](https://code.claude.com/docs/en/costs) — per-user TPM/RPM recommendations by organisation size (15–20k TPM for 100–500 users); organisation-level limits shared across users.
 - [LiteLLM docs — Budgets and rate limits](https://docs.litellm.ai/docs/proxy/users) — budgets and `tpm_limit`/`rpm_limit` on keys, users and teams; budget durations.
 - [Microsoft Learn — AI gateway capabilities in Azure API Management](https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities) — token limit policy per consumer, token metrics, load balancing, circuit breaker with `Retry-After`, logging of prompts and completions.
+- [The Pragmatic Engineer — Inside Ramp's AI transformation (Orosz, Salmon, Klaric, 2026-12-01)](https://newsletter.pragmaticengineer.com/p/inside-ramps-ai-transformation) — case report (free part; secondary source): fallback router built in 2023 for provider outages; spend per model, provider, team and project; deadline-aware cheapest-model routing; 30% lower AI bill.

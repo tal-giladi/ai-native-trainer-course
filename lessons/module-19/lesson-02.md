@@ -21,6 +21,8 @@ sources:
     url: https://agents.md/
   - title: "U.S. Department of Justice — Herfindahl-Hirschman Index"
     url: https://www.justice.gov/atr/herfindahl-hirschman-index
+  - title: "The Pragmatic Engineer — Inside Ramp's AI transformation (Orosz, Salmon, Klaric, 2026-12-01)"
+    url: https://newsletter.pragmaticengineer.com/p/inside-ramps-ai-transformation
 last_verified: "2026-09-28"
 ---
 
@@ -117,6 +119,9 @@ The reference plan: Tool A for 344 developers, Tool B for mobile's 56 under an A
 *Implementation.* `AdoptCheck champions` computes both from the champions table and warns above 2.
 
 *Interpretation.* $N_{\text{eff}}$ is the multiplier on your per-tool overhead. At 3.5, every security review, training path and gateway change is done three to four times, and each done less well.
+
+> [!NOTE]
+> **Case: Ramp (2024–2026).** Ramp mandated no AI tools and had no central AI team at first. Its in-house coding agent still went from 75% to 99% of engineers, because it was the easiest path, not because it was required. The cost showed up one layer down: every team building its own agent harness is on Ramp's list of things that did not work, and it has started consolidating that duplicated work ([The Pragmatic Engineer, Dec 2026](https://newsletter.pragmaticengineer.com/p/inside-ramps-ai-transformation)). Going without a mandate can work for adoption; it does not stop fragmentation in the platform underneath.
 
 ### One default, exceptions by decision, portable rules
 
@@ -222,3 +227,4 @@ Copy your clean plan and simulate two ordinary events: (1) one champion moves to
 - [DORA — AI Capabilities Model](https://cloud.google.com/blog/products/ai-machine-learning/introducing-doras-inaugural-ai-capabilities-model) — seven capabilities; a clear and communicated AI stance, including which tools are permitted, amplifies AI's benefits.
 - [AGENTS.md](https://agents.md/) — an open format for agent instructions read by many coding agents; basis of a portable rules core.
 - [U.S. DOJ — Herfindahl-Hirschman Index](https://www.justice.gov/atr/herfindahl-hirschman-index) — concentration as the sum of squared shares.
+- [The Pragmatic Engineer — Inside Ramp's AI transformation (Orosz, Salmon, Klaric, 2026-12-01)](https://newsletter.pragmaticengineer.com/p/inside-ramps-ai-transformation) — case report (free part; secondary source): no tool mandate; coding-agent adoption 75% to 99%; every team building its own harness listed as not working; consolidation started.

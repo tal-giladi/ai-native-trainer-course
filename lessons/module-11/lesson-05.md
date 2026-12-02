@@ -19,6 +19,8 @@ sources:
     url: https://sre.google/sre-book/postmortem-culture/
   - title: "Anthropic Engineering — Demystifying evals for AI agents"
     url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+  - title: "The Pragmatic Engineer — Inside Ramp's AI transformation (Orosz, Salmon, Klaric, 2026-12-01)"
+    url: https://newsletter.pragmaticengineer.com/p/inside-ramps-ai-transformation
 last_verified: "2026-09-28"
 ---
 
@@ -53,6 +55,8 @@ Then owners, enforced by CODEOWNERS: code owners are requested automatically on 
 | D — platform | agent version, model | owner | full A/B, refreshed baseline (07.5) |
 
 Classes exist so that a typo does not need a security review and a new MCP server cannot ride in on a typo's review. When unsure, the higher class applies.
+
+The same idea applies to product code once agents write most of it. At Ramp (2026), a review agent starts only after static checks, unit tests and the end-to-end suite have passed; the coding agent answers its comments; then a third agent decides whether the PR is low-risk enough to merge without a human approval, and if not, picks the human reviewer with the most relevant domain history. A human still presses deploy, and every incident ends in a postmortem about which guardrail was missing ([The Pragmatic Engineer, Dec 2026](https://newsletter.pragmaticengineer.com/p/inside-ramps-ai-transformation)). That is a change-class table run by an agent: it only works if the classes, the evidence each needs and the person accountable are written down first.
 
 ### The system-evolution loop
 
@@ -192,3 +196,4 @@ On a branch of `ai-layer-lab`, reproduce the Contoso sequence: (1) add a one-lin
 - [GitHub Docs — About code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners) — automatic review requests, last matching pattern wins, branch protection requiring code-owner review.
 - [Google SRE Book — Postmortem culture](https://sre.google/sre-book/postmortem-culture/) — blameless postmortems; documenting incidents and putting preventive actions in place to reduce recurrence.
 - [Anthropic Engineering — Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) — regression evals near 100% that catch backsliding; capability evals graduate into regression suites.
+- [The Pragmatic Engineer — Inside Ramp's AI transformation (Orosz, Salmon, Klaric, 2026-12-01)](https://newsletter.pragmaticengineer.com/p/inside-ramps-ai-transformation) — case report (free part; secondary source): review agent after deterministic checks; agent decides merge-without-human for low-risk PRs or picks the reviewer; a human still deploys; postmortems on missing guardrails.

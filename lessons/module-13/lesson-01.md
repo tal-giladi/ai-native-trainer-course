@@ -19,6 +19,8 @@ sources:
     url: https://cloud.google.com/blog/products/devops-sre/announcing-the-2024-dora-report
   - title: "Forsgren et al. (2021) — The SPACE of Developer Productivity: There's more to it than you think"
     url: https://www.microsoft.com/en-us/research/publication/the-space-of-developer-productivity-theres-more-to-it-than-you-think/
+  - title: "The Pragmatic Engineer — Inside Ramp's AI transformation (Orosz, Salmon, Klaric, 2026-12-01)"
+    url: https://newsletter.pragmaticengineer.com/p/inside-ramps-ai-transformation
 last_verified: "2026-09-28"
 ---
 
@@ -51,6 +53,9 @@ Your `NOTES.md` from [05.4](../module-05/lesson-04.md) already holds minutes, de
 DORA's guide now lists **five** software delivery metrics in two groups. *Throughput*: change lead time (commit to production), deployment frequency, and failed deployment recovery time. *Instability*: change fail rate (deployments that need immediate intervention) and deployment rework rate (unplanned deployments caused by a production incident). The SPACE framework (Forsgren et al.) makes the same point from the developer side: productivity cannot be captured by one metric or one dimension, so pick several across satisfaction, performance, activity, communication and efficiency, and never let an activity count stand alone.
 
 **Rule for this module:** every speed metric travels with at least one quality guardrail, and no metric may be one the treatment moves *without the work changing*. Lines changed, number of PRs and suggestions accepted all fail that test: an agent inflates them by construction.
+
+> [!NOTE]
+> **Case: Ramp (2026).** At Ramp, engineers commit about six times as much code as before, AI spend went up, and the number of product releases stayed flat. Ramp lists tying AI spend to business outcomes among the things that did not work ([The Pragmatic Engineer, Dec 2026](https://newsletter.pragmaticengineer.com/p/inside-ramps-ai-transformation)). Volume moved; the outcome families did not. A report built on the code number alone would have shown a sixfold gain.
 
 ### Clocks have start and stop events
 
@@ -227,3 +232,4 @@ Sixteen percent, not 49%. Still a real, useful effect, and one you can defend.
 - [DORA — Accelerate State of DevOps Report 2024](https://dora.dev/research/2024/dora-report/) — AI adoption associated with gains in individual productivity, flow and job satisfaction, and with lower delivery stability and throughput.
 - [Google Cloud blog — Announcing the 2024 DORA report](https://cloud.google.com/blog/products/devops-sre/announcing-the-2024-dora-report) — per 25% increase in AI adoption: documentation quality +7.5%, code quality +3.4%, code review speed +3.1%, delivery throughput −1.5%, delivery stability −7.2%.
 - [Forsgren et al. (2021) — The SPACE of Developer Productivity](https://www.microsoft.com/en-us/research/publication/the-space-of-developer-productivity-theres-more-to-it-than-you-think/) — productivity cannot be reduced to a single metric or dimension; use several across satisfaction, performance, activity, communication and efficiency.
+- [The Pragmatic Engineer — Inside Ramp's AI transformation (Orosz, Salmon, Klaric, 2026-12-01)](https://newsletter.pragmaticengineer.com/p/inside-ramps-ai-transformation) — case report (free part; secondary source): about 6x more code committed, AI spend up, product releases flat; tying AI spend to outcomes listed as not working.
