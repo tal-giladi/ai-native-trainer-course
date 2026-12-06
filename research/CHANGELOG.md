@@ -4,6 +4,16 @@ How the course evolves. Changes happen at most once a week, only when a developm
 in [the weekly review protocol](PROTOCOL-weekly.md), or when a fact in an existing lesson went stale.
 Paths and quiz ids never change. "No curriculum changes this week" is a normal entry.
 
+## 2026-W49 (2026-12-06)
+
+- **Fixed** [09.5](../lessons/module-09/lesson-05.md) — an empty sandbox `allowedDomains` does not by itself
+  refuse every host: the permission mode decides (prompt, refuse, or allow in `bypassPermissions`). Set
+  `sandbox.network.strictAllowlist` in user, managed or `--settings` settings (or managed `allowManagedDomainsOnly`)
+  to refuse unlisted hosts in every mode.
+- **Added** to [09.5](../lessons/module-09/lesson-05.md) — `permissions.blockWritesOutsideWorkingDirectories` /
+  `blockReadsOutsideWorkingDirectories` confine the agent's file tools to the working directories in every mode;
+  they do not limit shell commands, MCP tools or hook programs, so the sandbox is still needed.
+
 ## 2026-W48 (2026-11-29)
 
 - **Added** to [09.3](../lessons/module-09/lesson-03.md) — "Plugins and skill marketplaces": an agent plugin's hooks

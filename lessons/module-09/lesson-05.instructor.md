@@ -4,6 +4,8 @@
 
 **Likely confusion.** Deny rule vs sandbox. Students think `Bash(curl*)` in deny is a network boundary. Walk through the docs' own table: a Bash rule matches command text, so a wrapper or alternate path bypasses it; the sandbox is OS-enforced. This is the load-bearing distinction of the lesson.
 
+**Second confusion (corrected 2026-12).** "An empty `allowedDomains` blocks everything." It pre-approves nothing; the permission mode decides unlisted hosts, and `bypassPermissions` lets them through without a prompt. Only `sandbox.network.strictAllowlist` (user, managed or `--settings`, never the repo's own settings) or managed `allowManagedDomainsOnly` makes the refusal mode-independent. Learners from earlier cohorts may have the old rule; ask them which mode their team runs in. The same "which mode are you in" question applies to the file tools: `permissions.blockWritesOutsideWorkingDirectories` confines Write/Edit in every mode, but not shell commands.
+
 **Common misconception.** "One strong control is enough." The layering diagram and the fail-open Break exist to show that any single layer can be bypassed or broken; the stack is what holds.
 
 **Key analogy.** Airport security: ID check, bag scan, metal detector, random pat-down. No layer is perfect; the combination is. And a metal detector that beeps-then-waves-you-through when it malfunctions (fail open) is worse than none, because it creates false confidence.
