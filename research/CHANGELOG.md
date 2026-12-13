@@ -4,6 +4,10 @@ How the course evolves. Changes happen at most once a week, only when a developm
 in [the weekly review protocol](PROTOCOL-weekly.md), or when a fact in an existing lesson went stale.
 Paths and quiz ids never change. "No curriculum changes this week" is a normal entry.
 
+## 2026-W50 (2026-12-13)
+
+No curriculum changes this week.
+
 ## 2026-W49 (2026-12-06)
 
 - **Fixed** [09.5](../lessons/module-09/lesson-05.md) — an empty sandbox `allowedDomains` does not by itself

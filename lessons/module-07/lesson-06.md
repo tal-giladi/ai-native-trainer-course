@@ -19,7 +19,7 @@ sources:
     url: https://code.claude.com/docs/en/setup
   - title: "Anthropic Engineering — Demystifying evals for AI agents"
     url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
-last_verified: "2026-09-28"
+last_verified: "2026-12-13"
 ---
 
 # 07.6 · Evals in the loop
