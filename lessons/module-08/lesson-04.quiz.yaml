@@ -1,6 +1,7 @@
 - id: q1
   question: >-
-    A PreToolUse guard hook throws an unhandled exception on a `Write` payload and exits with code 1.
+    A PreToolUse guard hook, registered without an `onFailure` field, throws an unhandled exception on a
+    `Write` payload and exits with code 1.
     What does Claude Code do with the `Write` call?
   options:
     - >-
@@ -14,7 +15,8 @@
   correct: 3
   explanation: >-
     Only exit code 2 (or a JSON deny) blocks. Any other non-zero code is a non-blocking error and the tool
-    call proceeds, so an enforcement hook must catch its own errors and deny: fail closed.
+    call proceeds, so an enforcement hook must catch its own errors and deny: fail closed. Since Claude Code
+    v2.1.295, setting `"onFailure": "block"` on the hook entry also makes such a failure block the call.
 - id: q2
   question: >-
     You want the agent to learn that its new repository method uses a column that does not exist, so it

@@ -4,6 +4,13 @@ How the course evolves. Changes happen at most once a week, only when a developm
 in [the weekly review protocol](PROTOCOL-weekly.md), or when a fact in an existing lesson went stale.
 Paths and quiz ids never change. "No curriculum changes this week" is a normal entry.
 
+## 2026-W51 (2026-12-20)
+
+- **Fixed** [08.4](../lessons/module-08/lesson-04.md) — a hook that crashes, times out or exits with a code other
+  than 0 or 2 still lets the tool call through by default, but since Claude Code v2.1.295 the hook entry can set
+  `"onFailure": "block"` to make such a failure block the call. Use it on enforcement hooks and keep the guard's own
+  fail-closed `catch`; leave audit hooks on the default.
+
 ## 2026-W50 (2026-12-13)
 
 No curriculum changes this week.

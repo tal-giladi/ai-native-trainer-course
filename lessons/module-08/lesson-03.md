@@ -23,7 +23,7 @@ sources:
     url: https://learn.microsoft.com/en-us/sql/relational-databases/security/metadata-visibility-configuration
   - title: "Anthropic Engineering — Writing effective tools for AI agents (2025)"
     url: https://www.anthropic.com/engineering/writing-tools-for-agents
-last_verified: "2026-09-28"
+last_verified: "2026-12-20"
 ---
 
 # 08.3 · Building a custom MCP server in C#

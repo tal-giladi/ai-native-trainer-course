@@ -2,7 +2,7 @@
 
 **Teaching objective.** Students pick the right event and decision mechanism for a guarantee, write enforcement hooks that fail closed and cover every tool input shape, test hooks against recorded payloads, add a validation and an audit hook, and keep hook latency small enough that nobody disables them.
 
-**Likely confusion.** Exit codes. Students assume "non-zero means blocked", as in CI. In Claude Code only exit 2 (or a JSON deny) blocks; every other failure lets the call through. Put the four-row table on the board and make them predict each row before showing it.
+**Likely confusion.** Exit codes. Students assume "non-zero means blocked", as in CI. In Claude Code only exit 2 (or a JSON deny) blocks; every other failure lets the call through, unless the hook entry sets `"onFailure": "block"` (Claude Code v2.1.295+). Put the four-row table on the board and make them predict each row before showing it.
 
 **Common misconception.** "A hook makes it impossible." A hook makes it impossible *through the tools it matches, in this host, while it is installed and working*. The same file can be written through `Bash`, by another agent, or by a person. CI stays the wall. Students who understood 05.3's "the hook is a nudge, CI is the wall" get this quickly; review it if not.
 

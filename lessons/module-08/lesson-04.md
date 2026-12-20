@@ -19,7 +19,7 @@ sources:
     url: https://code.claude.com/docs/en/hooks-guide
   - title: "Model Context Protocol — Tools (clients should log tool usage for audit)"
     url: https://modelcontextprotocol.io/specification/latest/server/tools
-last_verified: "2026-09-28"
+last_verified: "2026-12-20"
 ---
 
 # 08.4 · Hooks: enforcement and audit
@@ -71,9 +71,9 @@ Matchers select tools: `Edit|Write|MultiEdit` is an exact list; anything with ot
 | **0** with JSON `permissionDecision: "deny"` | blocked; the reason is shown to the model |
 | **0** with no output | no decision; the normal permission flow continues |
 | **2** | blocked; stderr is the reason |
-| **anything else** (1, a crash, a timeout) | **non-blocking error: the call proceeds** |
+| **anything else** (1, a crash, a timeout) | **non-blocking error: the call proceeds**, unless the hook entry sets `"onFailure": "block"` (below) |
 
-Read the last row twice. An enforcement hook that throws, cannot parse its input, or cannot find its configuration **fails open** unless you make it fail closed yourself. Two more rules from the permissions documentation shape the design: hook decisions do not bypass permission rules (a deny rule blocks even if a hook said `allow`), and a hook that returns `allow` skips the permission prompt, so a guard should say `deny` or nothing, never `allow`.
+Read the last row twice. An enforcement hook that throws, cannot parse its input, or cannot find its configuration **fails open** unless you make it fail closed yourself. Since Claude Code v2.1.295 the hook entry can do part of that: `"onFailure": "block"` on a `command` (or `http`) hook makes any failure of that hook (an exit code other than 0 or 2, a script that cannot start, a timeout, output that is not valid JSON) block a `PreToolUse` call the way exit 2 does. Without the field, and on older versions, the call goes through. Set it on every enforcement hook *and* keep the `catch` inside the guard: the setting turns a crash into a bare block, while the guard's own `deny` tells the model why, and works in any host that only knows exit codes. The audit hook keeps the default, so it can never block work. Two more rules from the permissions documentation shape the design: hook decisions do not bypass permission rules (a deny rule blocks even if a hook said `allow`), and a hook that returns `allow` skips the permission prompt, so a guard should say `deny` or nothing, never `allow`.
 
 ### Three kinds of hooks, two failure policies
 
@@ -216,7 +216,7 @@ Predict before running: what does Claude Code do with each exit code?
 
 ## Sources
 
-- [Claude Code docs — Hooks reference](https://code.claude.com/docs/en/hooks) — events including `PreToolUse`, `PostToolUse`, `PostToolUseFailure`, `Stop`; matcher syntax, `mcp__server__tool` and regex; stdin fields; exit 0 / 2 / other semantics (other codes are non-blocking and the action proceeds); `permissionDecision` allow, deny, ask, defer; matching hooks run in parallel; `${CLAUDE_PROJECT_DIR}`; workspace trust for project hooks; `disableAllHooks` (as of 2026-09).
+- [Claude Code docs — Hooks reference](https://code.claude.com/docs/en/hooks) — events including `PreToolUse`, `PostToolUse`, `PostToolUseFailure`, `Stop`; matcher syntax, `mcp__server__tool` and regex; stdin fields; exit 0 / 2 / other semantics (other codes are non-blocking and the action proceeds, unless the hook sets `"onFailure": "block"`, v2.1.295+, re-verified 2026-12-20); `permissionDecision` allow, deny, ask, defer; matching hooks run in parallel; `${CLAUDE_PROJECT_DIR}`; workspace trust for project hooks; `disableAllHooks` (as of 2026-09).
 - [Claude Code docs — Configure permissions](https://code.claude.com/docs/en/permissions) — PreToolUse hooks run before the permission prompt; hook decisions do not bypass deny and ask rules; permission rules are enforced by Claude Code, not by the model.
 - [Claude Code docs — Automate actions with hooks](https://code.claude.com/docs/en/hooks-guide) — worked examples, including blocking edits to protected files with exit code 2; the read-only `/hooks` browser; a `FileChanged` hook for files rewritten by `Bash`.
 - [Model Context Protocol — Tools](https://modelcontextprotocol.io/specification/latest/server/tools) — clients should show tool inputs, prompt for sensitive operations, implement timeouts and log tool usage for audit purposes.
