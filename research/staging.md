@@ -27,3 +27,25 @@ candidates here (full records); the weekly review evaluates them, archives this 
 - **Potential course lesson:** FIX 12.4: the sentence "commercial accounts have a 30-day standard retention, with zero data retention available to qualified Enterprise organisations" is now incomplete in a way a learner would act on; add that ZDR is per organization *and per model* (some models, including the default Opus 5.6 as of 2026-12, require data retention unless separately approved), plus the 6-month survey-share retention as a row-8 copy. Optionally one sentence in 12.1 that Bedrock EU/JP/AU stay on older models at launch.
 - **Confidence:** high
 - **Recommendation:** FIX 12.4 (one or two sentences, refresh last_verified and the research-log row); no new lesson
+
+### C-20261225-01 · Anthropic RCT: random access to a coding agent raised use and projects started, not papers or quality; self-selected early adopters showed far larger "gains"
+
+- **Class:** B
+- **Kind:** new-topic
+- **Date discovered:** 2026-12-25
+- **Date published:** 2026-12-07
+- **Source:** https://www.anthropic.com/research/social-science-rct (primary, fetched this session; "Can coding agents accelerate social science?")
+- **Organization/researchers:** Anthropic (company-run study of its own product)
+- **Category:** productivity-evidence
+- **What changed:** New preregistered RCT of coding-agent access. 960 eligible non-adopters randomized (400 given two months of free Claude Max / Claude Code, 560 control); 248 existing users followed as non-randomized "early adopters"; surveys March–October 2026. Population: quantitative social science researchers (mostly US/Canada), not software engineers.
+- **Technical summary:** Treated vs control in October: regular coding-agent use 46% vs ~27%; paid subscription after free period 31% vs 14%; projects started +14%; papers submitted/posted +4% (95% CI crosses zero); LLM-graded paper quality +0.02 SD and effort +0.05 SD (CIs cross zero). Non-randomized early adopters vs control: projects +24%, papers +27%, quality +0.28 SD, effort +0.24 SD (CIs exclude zero). The authors themselves note that selection makes the two sets of results hard to compare. Outcomes are self-reported or LLM-graded; CIs for several outcomes appear only in figures (vendor claim, not peer reviewed).
+- **Why it might matter:** A clean, recent illustration of the module-13 lesson that self-selected adopter comparisons overstate effects relative to randomized assignment (intention-to-treat): the same study shows both. Also an adoption datum: free access raised sustained use by ~19 points, which bears on module-14-style rollout arguments. Caveats: non-developer population, vendor-run, LLM-graded quality outcome.
+- **Evidence of adoption:** n/a (study); usage rise 20% → 40% among surveyed researchers is the vendor's own survey (vendor claim)
+- **Major organizations using it:** n/a
+- **Open-source implementation:** none
+- **Paper:** none found (blog post with preregistration mentioned; no paper link verified)
+- **Code:** none
+- **Relationship to existing course material:** 13.2 (evidence base: Peng 2023, Cui et al., METR Becker 2025, Shen & Tamkin 2026 rows in `references/research-log.md`); 13.3 (experiment design: "diagnose a self-selected comparison", ITT vs per-protocol); 13.4 (threats to validity). `lookup "social-science-rct"` and grep of research/ found nothing.
+- **Potential course lesson:** none new; possible worked example or reading-list entry in 13.3 (randomized vs self-selected arms in one study), flagged as vendor-run and non-developer.
+- **Confidence:** medium
+- **Recommendation:** monitor; revisit if a paper/preprint with full CIs appears or an independent replication on developers is published
