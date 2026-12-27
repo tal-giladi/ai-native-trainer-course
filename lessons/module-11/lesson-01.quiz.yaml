@@ -60,7 +60,7 @@
     - >-
       pull_request_target runs on a schedule, so fixes arrive hours after the PR is opened.
     - >-
-      Fork PRs cannot be checked out by actions/checkout, so the agent sees no code at all.
+      A checkout of the PR head is read-only, so the agent could never commit its fixes to it.
     - >-
       The agent cannot read PR titles under pull_request_target, so it lacks the task text.
     - >-
@@ -69,4 +69,5 @@
   explanation: >-
     pull_request_target runs in the base repository's context with secrets. Checking out the PR head
     puts attacker-controlled files, including hooks the agent loads, into that job: a pwn request.
-    Keep untrusted code on pull_request, where fork PRs get no secrets.
+    Keep untrusted code on pull_request, where fork PRs get no secrets. GitHub's newer defaults block
+    part of this pattern; opting out of them brings the risk back.

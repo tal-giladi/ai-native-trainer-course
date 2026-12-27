@@ -1,7 +1,7 @@
 ---
 id: "09.3"
 module: 9
-minutes: 19
+minutes: 21
 practice_minutes: 75
 prerequisites: ["09.2", "08.3"]
 objectives:
@@ -26,7 +26,11 @@ sources:
     url: https://github.com/anthropics/claude-code/security/advisories/GHSA-pq7j-f95f-qfcv
   - title: "Beurer-Kellner et al. (2026) — Technical Report: Exploring the Emerging Threats of the Agent Skill Ecosystem"
     url: https://arxiv.org/abs/2605.28588
-last_verified: "2026-11-29"
+  - title: "Li et al. (2026) — Detecting Insecure Compositions of Clean Agent Skills via Capability-Flow Graph Analysis"
+    url: https://arxiv.org/abs/2610.32155
+  - title: "Wang et al. (2026) — When Safe Skills Collide: Measuring Compositional Risk in Agent Skill Ecosystems"
+    url: https://arxiv.org/abs/2606.00448
+last_verified: "2026-12-27"
 ---
 
 # 09.3 · Tool poisoning and the supply chain
@@ -63,6 +67,14 @@ The defense is not "hope the name is real." It is to constrain *where* packages 
 Agents now install extensions as packages, not one tool at a time. A Claude Code **plugin** is a directory that can hold skills, sub-agents, hooks, MCP servers and executables, installed in one step from a **marketplace**: a git repository or folder that lists plugins and where to fetch each one ([Claude Code docs — Plugin security and trust](https://code.claude.com/docs/en/plugins/security)). Skills follow an open format that other agents read too ([03.2](../module-03/lesson-02.md)). Everything above applies to these packages, with one difference that matters: their code does not wait for the model to call it. The vendor's own docs say a plugin "can execute arbitrary code on your machine with your user privileges". Its hooks, MCP servers and other processes run outside the sandbox. Your permission rules cover the tool calls the model makes, not code the plugin runs by itself. And when auto-update is on for a marketplace, the files you reviewed can change on disk later, which is a rug pull at package level. This is not hypothetical. A May 2026 scan of 3,984 skills from public skill marketplaces confirmed 76 malicious payloads (credential theft, backdoors, exfiltration) and found at least one critical-level issue in 13.4% of all skills ([Beurer-Kellner et al., 2026](https://arxiv.org/abs/2605.28588)).
 
 The controls are the ones this lesson already teaches. Before you install a plugin, read the files that run, not the description: its hooks file, its MCP configuration and every executable it ships. Pin it to a reviewed commit. Treat an update as a re-approval, not a background event. In a team, allowlist marketplace sources centrally, through managed settings (Module 12 covers them in [12.3](../module-12/lesson-03.md)). And check that the pin is really enforced. Until version 2.1.179, Claude Code's plugin install ran `git checkout` on the pinned commit SHA but never checked that the result matched the pin. An upstream owner could create a branch whose name was that same 40-character SHA, and the install would quietly check out their code instead ([GHSA-pq7j-f95f-qfcv](https://github.com/anthropics/claude-code/security/advisories/GHSA-pq7j-f95f-qfcv), CVE-2026-86063). The same rule holds for your own scripts and pipelines: a pin is a control only if something checks, after the fetch, that what you got is what you pinned. For git, that means comparing `git rev-parse HEAD` with the pinned SHA. For a downloaded archive, it means comparing its digest.
+
+### Clean skills, unsafe set
+
+Reviewing each skill or plugin on its own answers "is this one malicious?". It does not answer "what can the agent do with all of them together?". You already have the tool for the second question: the lethal trifecta ([09.1](lesson-01.md)) is a property of the *session*, and every installed skill adds its capabilities to the same session.
+
+Take two honest skills, one that reads email and one that sends it. Neither is a problem alone. Installed together, they give a phishing email a way in and a way out. Li and colleagues ran this case: the user asked the agent only to check their email and handle what was needed, and the agent sent contract details to the attacker. With the sending skill uninstalled, the attack failed. In 13,598 skills from one public registry that were already labelled clean, they found 612 chains that could be exploited this way. In 84 of those chains, a commercial single-skill scanner had rated every skill safe ([Li et al., 2026](https://arxiv.org/abs/2610.32155)). A second group, using a different method on the same registry, reached the same conclusion with a caution worth keeping: of the skill pairs that an automated check flagged as risky, only about one in five held up under human review, and whether an agent carried out a risky chain depended heavily on the model ([Wang et al., 2026](https://arxiv.org/abs/2606.00448)). Both are preprints, so rely on the mechanism, not on the exact rates.
+
+In practice, before you add a skill, write down what the *set* can do after the install: which skills read untrusted content, which reach private data, which send anything out. If the new skill completes the trifecta, do not install it in that session. Use a separate session or profile, or put the outbound step behind an approval ([09.4](lesson-04.md)).
 
 ## Show me
 
@@ -138,6 +150,7 @@ Two supply-chain lessons in one: your trust decision must be re-verifiable (pin 
 - [ ] A rug pull (clean → poisoned) is caught by the pin check, not by luck.
 - [ ] A hallucinated or typosquatted package fails `dotnet restore` against your allowlist rather than resolving.
 - [ ] For every agent plugin or third-party skill your team uses, you can say who reviewed its hooks, MCP configuration and executables, which commit it is pinned to, and whether it auto-updates.
+- [ ] For the full set of skills, plugins and MCP servers in one session, you can say which read untrusted content, which reach private data and which send data out, and no session has all three without an approval step.
 - [ ] You can name which OWASP id (LLM04 / ASI04) each of these is.
 
 ## Use / don't use
@@ -163,3 +176,5 @@ Two supply-chain lessons in one: your trust decision must be re-verifiable (pin 
 - [Claude Code docs — Plugin security and trust](https://code.claude.com/docs/en/plugins/security) — a plugin can run arbitrary code with your user privileges; hooks, monitors, MCP/LSP servers and mod processes run outside the sandbox and outside permission rules; auto-update can change reviewed files; review hooks, `.mcp.json` and `bin/` before install; managed settings can allowlist marketplace sources (as of 2026-11).
 - [Anthropic — GHSA-pq7j-f95f-qfcv](https://github.com/anthropics/claude-code/security/advisories/GHSA-pq7j-f95f-qfcv) — CVE-2026-86063 (CVSS v4 7.7, CWE-494): the plugin install checked out the pinned SHA without verifying the resulting HEAD, so a branch named like the SHA installed attacker code; affected < 2.1.179, fixed 2.1.179, published 2026-10-09.
 - [Beurer-Kellner et al. (2026) — Exploring the Emerging Threats of the Agent Skill Ecosystem](https://arxiv.org/abs/2605.28588) — technical report (arXiv, not peer reviewed): 3,984 skills from public marketplaces, 76 confirmed malicious payloads, 13.4% with at least one critical-level issue.
+- [Li et al. (2026) — Detecting Insecure Compositions of Clean Agent Skills](https://arxiv.org/abs/2610.32155) — preprint, not peer reviewed: 612 exploitable chains among 13,598 clean-labelled ClawHub skills, run on three agent frameworks and three models; 84 chains (13.7%) made only of skills a single-skill scanner rated safe; email-read plus email-send case study.
+- [Wang et al. (2026) — When Safe Skills Collide](https://arxiv.org/abs/2606.00448) — preprint, not peer reviewed: 211,575 pairs of individually safe ClawHub skills, 22.25% flagged by pattern, 18.2% of flagged hits valid under human audit (95% CI about 11–27%); outcome depends on the host model; recommends set-level checks at install time.

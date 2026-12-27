@@ -21,7 +21,7 @@ sources:
     url: https://arxiv.org/abs/2210.03629
   - title: "Building Effective AI Agents (Anthropic Engineering, 2024)"
     url: https://www.anthropic.com/engineering/building-effective-agents
-last_verified: "2026-09-28"
+last_verified: "2026-12-27"
 ---
 
 # 02.4 · Tool calling and the agent loop
@@ -179,7 +179,7 @@ What you will see:
 
 Fix the starter yourself, one BREAK-IT at a time, rerunning the matching mode after each. Then compare with `AgentLoop.Solution/Program.cs`.
 
-1. **Validate arguments; return errors the model can act on.** Check required fields and types before calling the tool. On failure, return a `tool_result` with `is_error: true` and a message that says what was wrong and what a correct call looks like. Anthropic's docs note the model typically retries with corrections after such an error. For shape errors, add `strict: true` as well — defence in depth.
+1. **Validate arguments; return errors the model can act on.** Check required fields and types before calling the tool. On failure, return a `tool_result` with `is_error: true` and a message that says what was wrong and what a correct call looks like. Anthropic's docs say Claude can then call the tool again with the missing information filled in, but not that it always will, so step 3 still has to limit the retries. For shape errors, add `strict: true` as well — defence in depth.
 2. **Turn exceptions into results.** Wrap tool execution; map exceptions to `is_error` results with instructive text ("I/O error… you may retry once, or report what you could not read"). The model can then finish honestly: *"I could not read the SQL file, so I cannot confirm the columns."*
 3. **Bound the loop.** A turn cap (12 is plenty for this task), a repeated-identical-call detector (stop after the same name + arguments appear 3 times), a token budget, and a warning on `stop_reason: "max_tokens"` so a truncated answer is never treated as complete.
 4. **Authorize in the harness.** Resolve every path with `Path.GetFullPath` and refuse anything outside the workspace root, with an error that says it is a policy decision and should not be retried. Cap tool output size. The model's intentions are irrelevant here; the harness is the security boundary.
@@ -225,7 +225,7 @@ Write three lines in your learning log:
 ## Sources
 
 - Claude API docs, [Tool use overview](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) — client tools, `tool_use` / `tool_result`, `strict` tool use, tool-use system prompt tokens (as of 2026-09).
-- Claude API docs, [Handle tool calls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls) — `is_error`, instructive error messages, retries after invalid parameters, untrusted tool content.
+- Claude API docs, [Handle tool calls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls) — `is_error`, instructive error messages, a possible new call after an invalid one (limit the retries), untrusted tool content (as of 2026-12).
 - OpenAI API docs, [Function calling](https://developers.openai.com/api/docs/guides/function-calling) — the equivalent flow; `strict: true` for schema adherence.
 - Yao et al., [ReAct](https://arxiv.org/abs/2210.03629) — interleaving reasoning and acting.
 - Anthropic Engineering, [Building Effective AI Agents](https://www.anthropic.com/engineering/building-effective-agents) — workflows vs agents; start simple.

@@ -13,6 +13,10 @@ volatility: implementation
 sources:
   - title: "Claude Code docs — Data usage (training policy, retention, telemetry, default behaviours by provider)"
     url: https://code.claude.com/docs/en/data-usage
+  - title: "Claude Code docs — Zero data retention (scope, model availability under ZDR)"
+    url: https://code.claude.com/docs/en/zero-data-retention
+  - title: "Claude Platform docs — API and data retention (model-specific data retention requirements)"
+    url: https://platform.claude.com/docs/en/manage-claude/api-and-data-retention
   - title: "Claude Platform docs — Data residency (inference geo vs workspace geo)"
     url: https://platform.claude.com/docs/en/manage-claude/data-residency
   - title: "Amazon Bedrock User Guide — Geographic cross-Region inference"
@@ -27,7 +31,7 @@ sources:
     url: https://www.nist.gov/itl/ai-risk-management-framework
   - title: "Future of Privacy Forum — The AI Act implementation timeline: what changes under the AI Omnibus"
     url: https://fpf.org/blog/the-ai-act-implementation-timeline-what-changes-under-the-ai-omnibus/
-last_verified: "2026-09-28"
+last_verified: "2026-12-27"
 ---
 
 # 12.4 · Data, residency and compliance
@@ -64,7 +68,9 @@ Start from one prompt and follow every copy. For a coding agent the copies are m
 | 8 | Feedback reports | transcript, if a developer sends one | vendor | vendor's feedback retention | vendor |
 | 9 | Auxiliary checks | e.g. a hostname for a safety check | vendor endpoint | vendor's terms | vendor |
 
-Rows 8 and 9 are the ones nobody lists. For Claude Code, the documentation is specific ([data usage](https://code.claude.com/docs/en/data-usage)): commercial accounts have a 30-day standard retention, with zero data retention available to qualified Enterprise organisations; transcripts sent with `/feedback` are retained for five years; on Bedrock, Google Cloud and Foundry, telemetry, error reporting and feedback upload are off by default and `/feedback` writes a local file instead; and the WebFetch tool sends the requested *hostname* (not the URL or content) to a vendor endpoint for a safety check regardless of provider, unless you disable it with a setting. None of these is a problem in itself. Each is a row that legal must see.
+Rows 8 and 9 are the ones nobody lists. For Claude Code, the documentation is specific ([data usage](https://code.claude.com/docs/en/data-usage)): commercial accounts have a 30-day standard retention, with zero data retention available to qualified Enterprise organisations (with exceptions per model, below); transcripts sent with `/feedback` are retained for five years, and a transcript a developer agrees to share after the in-session quality survey for up to six months; on Bedrock, Google Cloud and Foundry, telemetry, error reporting and feedback upload are off by default and `/feedback` writes a local file instead; and the WebFetch tool sends the requested *hostname* (not the URL or content) to a vendor endpoint for a safety check regardless of provider, unless you disable it with a setting. None of these is a problem in itself. Each is a row that legal must see.
+
+Row 5 has a trap of its own: **retention can depend on the model, not only on the contract.** If you learned "we have zero data retention (ZDR), so nothing is stored", check it again for each model you use. Anthropic designates some models as Covered Models, which require 30-day retention unless the organisation separately qualifies to use them with ZDR. As of December 2026 the list includes the Fable 5 family and Claude Opus 5.6, the default Claude Code model on most plans ([model-specific requirements](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)). In a ZDR organisation that has not qualified, requests to such a model are rejected, and developers see "your organization or workspace must have data retention enabled" ([ZDR docs](https://code.claude.com/docs/en/zero-data-retention)). The requirement also applies on Bedrock and Google Cloud, where the retained data stays in the cloud provider's environment. So fill in row 5 per model, choose the organisation's default model on purpose instead of accepting the vendor's, and have legal approve any change that turns retention on: on the Claude API that setting covers a whole workspace and every model in it.
 
 ### Inference geography versus storage geography
 
@@ -143,7 +149,7 @@ The draft is how residency usually fails: the primary route is compliant, so the
 
 - [ ] Your data inventory lists every copy of prompt data, including fallback routes, tools, telemetry, feedback and auxiliary checks, with location, retention and readers.
 - [ ] Every route, store and MCP server holding content satisfies the residency constraint; metadata exceptions are written and approved.
-- [ ] You can name the contract that governs training use and retention for each provider path, and personal consumer accounts cannot reach company code.
+- [ ] You can name the contract that governs training use and retention for each provider path and each model you allow, and personal consumer accounts cannot reach company code.
 - [ ] The cost of the residency constraint (price and capability) is written down where the decision is recorded.
 - [ ] Every implementation claim in the inventory carries a source and an "as of" date.
 
@@ -163,7 +169,9 @@ The draft is how residency usually fails: the primary route is compliant, so the
 
 ## Sources
 
-- [Claude Code docs — Data usage](https://code.claude.com/docs/en/data-usage) — commercial versus consumer training policy; 30-day commercial retention; zero data retention for qualified Enterprise organisations; local transcripts 30 days (`cleanupPeriodDays`); `/feedback` transcripts retained five years; telemetry and feedback defaults by provider; WebFetch hostname safety check.
+- [Claude Code docs — Data usage](https://code.claude.com/docs/en/data-usage) — commercial versus consumer training policy; 30-day commercial retention; zero data retention for qualified Enterprise organisations; local transcripts 30 days (`cleanupPeriodDays`); `/feedback` transcripts retained five years; transcripts shared after the session survey up to six months; telemetry and feedback defaults by provider; WebFetch hostname safety check.
+- [Claude Code docs — Zero data retention](https://code.claude.com/docs/en/zero-data-retention) — enabled per organisation; what it does not cover (MCP servers and other third-party integrations among them); models that require retention, the error developers see and how to switch model (as of 2026-12).
+- [Claude Platform docs — API and data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention) — Covered Models and their 30-day requirement, also on Bedrock and Google Cloud; workspace-level retention setting; ZDR eligibility for Claude Opus 5.6 (as of 2026-12).
 - [Claude Platform docs — Data residency](https://platform.claude.com/docs/en/manage-claude/data-residency) — inference geo (`global`, `us`) versus workspace geo (`us`); workspace restrictions; 1.1× for US-only inference.
 - [Amazon Bedrock — Geographic cross-Region inference](https://docs.aws.amazon.com/bedrock/latest/userguide/geographic-cross-region-inference.html) — requests stay within the geography (US, EU, APAC); data at rest in the source region; abuse-detection storage in the destination region.
 - [Google Cloud Blog — Multi-region endpoints for Claude on Vertex AI](https://cloud.google.com/blog/products/ai-machine-learning/multi-region-endpoints-for-claude-available-on-vertex-ai) — `us` and `eu` multi-region endpoints keep processing in the geography with cross-region availability.

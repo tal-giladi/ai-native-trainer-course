@@ -474,4 +474,4 @@
 
 ## Z
 
-- **zero data retention (ZDR)** — A provider arrangement under which request data is not persisted after processing, available only to qualifying accounts ([lesson 12.4](lessons/module-12/lesson-04.md))
+- **zero data retention (ZDR)** — A provider arrangement under which request data is not persisted after processing, available only to qualifying accounts, and for some models only with separate approval ([lesson 12.4](lessons/module-12/lesson-04.md))

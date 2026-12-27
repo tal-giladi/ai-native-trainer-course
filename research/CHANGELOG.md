@@ -4,6 +4,19 @@ How the course evolves. Changes happen at most once a week, only when a developm
 in [the weekly review protocol](PROTOCOL-weekly.md), or when a fact in an existing lesson went stale.
 Paths and quiz ids never change. "No curriculum changes this week" is a normal entry.
 
+## 2026-W52 (2026-12-27)
+
+- **Added** to [09.3](../lessons/module-09/lesson-03.md) — "Clean skills, unsafe set": skills that are safe one by one can
+  complete the lethal trifecta together, so review what the whole installed set can read, reach and send before adding one.
+- **Fixed** [12.4](../lessons/module-12/lesson-04.md) — zero data retention can depend on the model: some models, including
+  Claude Opus 5.6 (Claude Code's default on most plans), require 30-day retention unless your organisation separately
+  qualifies. Fill in the provider-retention row per model.
+- **Fixed** [11.1](../lessons/module-11/lesson-01.md) — GitHub now blocks `pull_request_target` by default in public
+  repositories, and `actions/checkout` refuses fork PR code unless `allow-unsafe-pr-checkout: true`. Private repositories,
+  comment-triggered agents and code fetched another way are not covered.
+- **Fixed** [02.4](../lessons/module-02/lesson-04.md) — after an invalid tool call the model *can* call again with
+  corrections; the docs no longer say it typically does, so limit retries in your loop.
+
 ## 2026-W51 (2026-12-20)
 
 - **Fixed** [08.4](../lessons/module-08/lesson-04.md) — a hook that crashes, times out or exits with a code other

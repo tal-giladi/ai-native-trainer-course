@@ -15,3 +15,5 @@
 **Extension exercise.** Add a `--json-schema` to the fix job that makes the agent return `{files_changed, tests_run, tests_passed}` and have the job compare the claims with `git diff --name-only` and the real `dotnet test` result. Count how often the claims and the facts disagree over ten runs.
 
 **Discussion question.** Where is the line between a job the agent may run unattended and one that must stay interactive? Try to state it as a property of the task (verifiability, reversibility, blast radius), not of the model.
+
+**GitHub's new defaults (added 2026-12-27).** Someone will say "GitHub blocks this now". Ask three questions: is your repository public, is the trigger `pull_request_target`, and does the workflow fetch the code with `actions/checkout`? If any answer is no, at least one of the two protections does not apply. `headless/break/agent-fix-unsafe.yml` still teaches what it did: on a fork PR its checkout step would now fail, but the other lint errors stand, and one added line (`allow-unsafe-pr-checkout: true`) brings the whole attack back.

@@ -15,3 +15,5 @@
 **Extension exercise.** Legal adds a second constraint: Israeli customer data may not leave Israel. Which rows change, which hosting options survive, and what would you ask legal before proposing a design?
 
 **Discussion question.** The WebFetch safety check sends only a hostname to a vendor endpoint. Is that "code leaving the EU"? Who should decide, and how would you document the decision so the next reviewer does not reopen it?
+
+**Retention per model (added 2026-12-27).** Students who know the term will say "we have ZDR, so row 5 is empty". Ask which models that covers. Since Claude Opus 5.6 became the Claude Code default on most plans (December 2026), a ZDR organisation that has not qualified for it gets a rejected request, and the quick fix someone will propose is to switch retention on for the workspace. That changes row 5 for every model in the workspace, so it is legal's decision, not a developer's. The list of models will change; the question "does this model carry its own retention terms?" will not.
