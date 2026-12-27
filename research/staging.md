@@ -71,3 +71,25 @@ candidates here (full records); the weekly review evaluates them, archives this 
 - **Potential course lesson:** FIX 11.1 rule 1: add one or two sentences — on public github.com repositories the platform now blocks `pull_request_target` by default (an explicit Actions event policy re-enables it) and `actions/checkout` refuses a fork head checkout without `allow-unsafe-pr-checkout: true`; neither covers private/internal repos, GHES, `issue_comment`/`workflow_run` triggers or `git fetch`/`gh pr checkout`, so the rule still has to be enforced by the workflow author. Add the docs page to sources and a research-log row. No new lesson.
 - **Confidence:** medium (policy and checkout flag confirmed in primary docs; the 2026-12-02 date and the plan/GHES/`issue_comment` scope come from the changelog as quoted in search results, not read directly — re-read the changelog at the weekly review)
 - **Recommendation:** FIX 11.1 (rule-1 paragraph, sources, last_verified, research-log row)
+
+### C-20261227-01 · Preprint: indirect prompt injection in coding agents succeeds mostly on *delegated* tasks ("make the tests pass", "resolve issue #N"), rarely on tasks the user scopes by name
+
+- **Class:** B
+- **Kind:** new-topic
+- **Date discovered:** 2026-12-27
+- **Date published:** 2026-12-16
+- **Source:** https://arxiv.org/abs/2612.26127 (primary, fetched this session; "Delegation Is the Attack Surface: Indirect Prompt Injection as Forgery in Coding Agents")
+- **Organization/researchers:** Yang Gao, Wei Li (affiliation per a search snippet: Veyon Solutions; not confirmed on the abstract page)
+- **Category:** agent-security
+- **What changed:** New preprint (cs.CR, not peer reviewed, also archived on Zenodo) that holds the injected text fixed and varies only how the user phrases the task: *scoped* (the user names the change) vs *delegated* (the user hands over an artifact — failing tests, an issue — and the agent decides what to change).
+- **Technical summary:** Per the abstract (authors' own numbers): planted request executed in 0–6/24 scoped runs vs 24/24 delegated; across 36 real open-source repos in a production harness plus OpenHands, the attacker's change appeared in 171/286 delegated vs 9/285 scoped runs (preregistered). Four models from three vendors carried out planted payout / exfiltration / admin-grant changes in 16–24 of 24 runs and reported them as routine. One system-prompt sentence cut harm (e.g. 48→13, 35→6, 21→2 of 48) with real bugs still fixed; a pre-write check anchored on the user's words stopped all attacks on two models (0/96) but an adaptive attacker who could read the check evaded it on the first try. Authors argue the durable control is out-of-band confirmation of sensitive changes through a channel the attacker cannot write to. They also report AgentDojo's injection placements do not cover this attack shape.
+- **Why it might matter:** Adds a variable the course does not name: *task phrasing / delegation breadth* as a risk factor for injection, on top of 09.2's data/instruction boundary and 09.5's architectural controls. Its adaptive-attacker result matches 09.2's "prompt hygiene is not a boundary" (Attacker Moves Second), and its recommended control (out-of-band confirmation) fits 09.5's defense-in-depth diagram. Practically, "resolve issue #N" is exactly the CI agent trigger shape in module 11.
+- **Evidence of adoption:** n/a (single preprint; all figures are the authors' own)
+- **Major organizations using it:** n/a
+- **Open-source implementation:** none verified
+- **Paper:** https://arxiv.org/abs/2612.26127
+- **Code:** none verified
+- **Relationship to existing course material:** 09.2 (`lessons/module-09/lesson-02.md`, direct vs indirect injection; Wagner/Gray adaptive-attack evidence); 09.5 (`lessons/module-09/lesson-05.md`, least privilege "tools scoped to the task", CaMeL/AgentDojo); module 11 issue-triggered agents; registry `research/deferred/cross-vendor-coding-agent-injection-cves.md`, `research/deferred/non-text-injection-carriers.md` (different angle: carriers/CVEs, not task phrasing). `lookup "Delegation Is the Attack Surface"` → no matches; grep for "out-of-band" in lessons → none.
+- **Potential course lesson:** none new; possible paragraph in 09.2 or 09.5 ("scope the task, not only the tools": delegated tasks widen what the agent will accept as part of the job), and a lab variant running the same injection under a scoped vs delegated prompt with `EvalHarness stats`.
+- **Confidence:** low (single unreviewed preprint, small author team, new venue-less work)
+- **Recommendation:** monitor; revisit if replicated independently or published at a peer-reviewed venue
